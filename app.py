@@ -17,6 +17,7 @@ from sklearn.metrics import (
     roc_auc_score, roc_curve, f1_score, accuracy_score
 )
 from sklearn.preprocessing import StandardScaler
+import os
 import warnings
 warnings.filterwarnings("ignore")
 
@@ -29,7 +30,9 @@ st.set_page_config(
 )
 
 # ─── CONSTANTS & MAPPINGS ─────────────────────────────────────────────────────
-DATA_PATH = r"d:\fire detection\dinesh\synthetic_work_orders.csv"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+_local_csv = os.path.join(BASE_DIR, "synthetic_work_orders.csv")
+DATA_PATH = _local_csv if os.path.exists(_local_csv) else r"d:\fire detection\dinesh\synthetic_work_orders.csv"
 PRIORITY_ORDER = ["Low", "Medium", "High", "Critical"]
 PRIORITY_MAP   = {"Low": 0, "Medium": 1, "High": 2, "Critical": 3}
 DEPT_MAP       = {"Electrical": 0, "Instrumentation": 1, "Mechanical": 2}
